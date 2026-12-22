@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cavon Marketplace — Premium Code, Scripts &amp; Plugins</title>
+  <meta name="description" content="Discover thousands of high-quality PHP scripts, WordPress plugins, mobile app templates, JavaScript components, HTML5 kits, and AI SaaS starters created by independent developers.">
+  <meta name="theme-color" content="#262626">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2382b440'/%3E%3Cpath d='M23 6c-7.5.4-14.5 5.8-16 13.4-.7 3.6 1 6.6 4.2 7.2 7.2 1.5 14.7-3.6 15.6-11.8.3-2.9-.2-6-1.3-8-.5-.7-1.4-.9-2.5-.8Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====================================================================
+       Site Header: Utility Ecosystem Strip + Primary Bar + Category Bar
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <!-- Top Utility Bar -->
+    <div class="top-utility-bar">
+      <div class="container top-utility-inner">
+        <div class="ecosystem-links" aria-label="Cavon network">
+          <a href="#top" class="ecosystem-link is-active">
+            <span class="ecosystem-dot" aria-hidden="true"></span>
+            Code
+          </a>
+          <a href="#catalog-section" class="ecosystem-link">Web Themes</a>
+          <a href="#catalog-section" class="ecosystem-link">Mobile Kits</a>
+          <a href="#catalog-section" class="ecosystem-link">UI Templates</a>
+          <a href="#catalog-section" class="ecosystem-link utility-hide-sm">Plugins</a>
+        </div>
+
+        <div class="utility-actions">
+          <a href="#seller-cta" class="utility-hide-sm" style="color:#cfd5dc;">Become an Author</a>
+          <div class="utility-currency">
+            <label for="currency-select" class="sr-only">Currency</label>
+            <select id="currency-select" aria-label="Select currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="SAR">SAR (ر.س)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Dark Navigation Bar -->
+    <div class="primary-nav" id="top">
+      <div class="container primary-nav-inner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <a href="#top" class="brand-logo" id="brand-home-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M17.6 4.2C11.9 4.5 6.4 8.7 5.2 14.5c-.6 2.8.8 5.2 3.3 5.7 5.6 1.2 11.4-2.8 12.1-9.3.2-2.2-.2-4.6-1-6.2-.4-.6-1.2-.6-2-.5Z" fill="#ffffff"/>
+                <path d="M7.8 17.5c1.8-3.6 5.2-6.7 9.4-8.4" stroke="#6f9e32" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-name">cavon</span>
+              <span class="brand-sub">marketplace</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="nav-right" aria-label="Primary actions">
+          <div class="nav-desktop-links">
+            <a href="#featured-section" class="nav-link-dark">Bestsellers</a>
+            <a href="#catalog-section" class="nav-link-dark">Browse Code</a>
+            <button type="button" class="nav-link-dark" id="open-seller-nav-btn">Start Selling</button>
+          </div>
+
+          <button type="button" class="icon-action-btn" id="open-wishlist-btn" aria-label="Open saved wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="count-badge is-empty" id="wishlist-badge">0</span>
+          </button>
+
+          <button type="button" class="icon-action-btn" id="open-cart-btn" aria-label="Open shopping cart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="count-badge is-empty" id="cart-badge">0</span>
+          </button>
+
+          <button type="button" class="user-pill-btn" id="open-auth-btn">
+            <span class="user-avatar-dot" id="user-avatar-dot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="user-pill-label" id="user-pill-label">Sign In</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Sticky Secondary Category Navigation with Mega Dropdowns -->
+    <nav class="category-subnav" aria-label="Marketplace categories">
+      <div class="container category-subnav-inner">
+        <ul class="cat-nav-list" id="cat-nav-list">
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn is-active" data-category="All">All Items</button>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="PHP Scripts">
+              PHP Scripts
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="cat-dropdown">
+              <button type="button" class="cat-dropdown-link" data-category="PHP Scripts" data-query="CRM"><span>CRM &amp; Invoicing</span><span class="cat-dropdown-count">420</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="PHP Scripts" data-query="POS"><span>POS &amp; Restaurants</span><span class="cat-dropdown-count">280</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="PHP Scripts" data-query="LMS"><span>LMS &amp; Education</span><span class="cat-dropdown-count">195</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="PHP Scripts" data-query="Laravel"><span>Laravel SaaS Kits</span><span class="cat-dropdown-count">610</span></button>
+            </div>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="WordPress">
+              WordPress
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="cat-dropdown">
+              <button type="button" class="cat-dropdown-link" data-category="WordPress" data-query="Booking"><span>Booking &amp; Calendars</span><span class="cat-dropdown-count">340</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="WordPress" data-query="Security"><span>Security &amp; Firewall</span><span class="cat-dropdown-count">180</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="WordPress" data-query="WooCommerce"><span>WooCommerce Add-ons</span><span class="cat-dropdown-count">920</span></button>
+            </div>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="Mobile">
+              Mobile
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="cat-dropdown">
+              <button type="button" class="cat-dropdown-link" data-category="Mobile" data-query="Flutter"><span>Flutter App Kits</span><span class="cat-dropdown-count">540</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="Mobile" data-query="Wallet"><span>Fintech &amp; Wallets</span><span class="cat-dropdown-count">210</span></button>
+              <button type="button" class="cat-dropdown-link" data-category="Mobile" data-query="eCommerce"><span>eCommerce Apps</span><span class="cat-dropdown-count">390</span></button>
+            </div>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="JavaScript">JavaScript</button>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="HTML5">HTML5</button>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="Plugins">Plugins</button>
+          </li>
+          <li class="cat-nav-item">
+            <button type="button" class="cat-nav-btn" data-category="CSS">CSS</button>
+          </li>
+        </ul>
+
+        <button type="button" class="subnav-promo" id="promo-code-chip" title="Click to copy promo code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          20% off with code <strong>CAVON20</strong>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================================================================
+         Hero Section — CodeCanyon Signature Discovery Search + Mosaic
+         ================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Thousands of code, scripts &amp; plugins for every website</h1>
+          <p class="hero-subtitle">Buy production-ready PHP scripts, WordPress plugins, Flutter mobile apps, and JavaScript components crafted and supported by independent developers.</p>
+
+          <div class="hero-search-wrapper">
+            <form class="hero-search-form" id="hero-search-form" role="search" autocomplete="off">
+              <div class="search-input-wrap">
+                <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  type="search"
+                  id="hero-search-input"
+                  class="hero-search-input"
+                  placeholder="e.g. CRM, Flutter eCommerce, AI chatbot, booking..."
+                  aria-label="Search marketplace items"
+                >
+              </div>
+              <select id="hero-category-select" class="search-category-select" aria-label="Search category">
+                <option value="All">All Items</option>
+                <option value="PHP Scripts">PHP Scripts</option>
+                <option value="WordPress">WordPress</option>
+                <option value="Mobile">Mobile</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML5">HTML5</option>
+                <option value="Plugins">Plugins</option>
+                <option value="CSS">CSS</option>
+              </select>
+              <button type="submit" class="btn btn-primary hero-search-btn" id="hero-search-btn">Search</button>
+            </form>
+
+            <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
+          <div class="popular-searches">
+            <span>Popular:</span>
+            <button type="button" class="search-chip" data-quick-search="SaaS">SaaS CRM</button>
+            <button type="button" class="search-chip" data-quick-search="Flutter">Flutter App</button>
+            <button type="button" class="search-chip" data-quick-search="AI Chatbot">AI Chatbot</button>
+            <button type="button" class="search-chip" data-quick-search="Booking">Booking Plugin</button>
+            <button type="button" class="search-chip" data-quick-search="POS">Restaurant POS</button>
+          </div>
+        </div>
+
+        <!-- Floating Product Preview Mosaic (Desktop) -->
+        <div class="hero-mosaic" aria-label="Featured marketplace highlights">
+          <button type="button" class="mosaic-card mosaic-card-wide" data-open-item="1">
+            <div class="mosaic-card-thumb">
+              <img src="assets/nexacrm.jpg" alt="NexaCRM SaaS CRM and Invoicing Web Application preview">
+            </div>
+            <div class="mosaic-card-footer">
+              <div style="min-width:0;">
+                <div class="mosaic-card-title">NexaCRM — SaaS CRM &amp; Invoicing PHP Script</div>
+                <div class="mosaic-card-cat">by CodestarLab in PHP Scripts</div>
+              </div>
+              <span class="mosaic-card-price tabular-nums" data-price-usd="59">$59</span>
+            </div>
+          </button>
+
+          <button type="button" class="mosaic-card" data-open-item="2">
+            <div class="mosaic-card-thumb">
+              <img src="assets/shopflow.jpg" alt="ShopFlow Flutter eCommerce App Kit preview">
+            </div>
+            <div class="mosaic-card-footer">
+              <div style="min-width:0;">
+                <div class="mosaic-card-title">ShopFlow Flutter Kit</div>
+                <div class="mosaic-card-cat">Mobile Apps</div>
+              </div>
+              <span class="mosaic-card-price tabular-nums" data-price-usd="49">$49</span>
+            </div>
+          </button>
+
+          <button type="button" class="mosaic-card" data-open-item="3">
+            <div class="mosaic-card-thumb">
+              <img src="assets/ai-chatbot.jpg" alt="AI Support Chatbot and Knowledge Base plugin preview">
+            </div>
+            <div class="mosaic-card-footer">
+              <div style="min-width:0;">
+                <div class="mosaic-card-title">AI Support Chatbot</div>
+                <div class="mosaic-card-cat">Plugins &amp; AI</div>
+              </div>
+              <span class="mosaic-card-price tabular-nums" data-price-usd="39">$39</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Bar -->
+    <section class="trust-strip" aria-label="Marketplace highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <div class="trust-value tabular-nums">42,800+</div>
+            <div class="trust-label">Verified scripts &amp; plugins</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <div class="trust-value">Quality Checked</div>
+            <div class="trust-label">Reviewed by Cavon engineers</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="trust-value">6 Months Support</div>
+            <div class="trust-label">Included with every license</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="trust-value tabular-nums">14,200+</div>
+            <div class="trust-label">Independent author studios</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Browse Categories Row
+         ================================================================== -->
+    <section class="section" id="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Browse by category</h2>
+            <p class="section-subtitle">Explore specialized code libraries and ready-to-launch software packages</p>
+          </div>
+          <a href="#catalog-section" class="section-link" id="view-all-cats-link">
+            View all items
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+          <button type="button" class="category-card" data-cat="PHP Scripts">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </span>
+            <span class="category-card-name">PHP Scripts</span>
+            <span class="category-card-count">11,420 items</span>
+          </button>
+
+          <button type="button" class="category-card" data-cat="WordPress">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="category-card-name">WordPress</span>
+            <span class="category-card-count">8,950 items</span>
+          </button>
+
+          <button type="button" class="category-card" data-cat="Mobile">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <span class="category-card-name">Mobile Apps</span>
+            <span class="category-card-count">6,180 items</span>
+          </button>
+
+          <button type="button" class="category-card" data-cat="JavaScript">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span class="category-card-name">JavaScript</span>
+            <span class="category-card-count">5,440 items</span>
+          </button>
+
+          <button type="button" class="category-card" data-cat="HTML5">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </span>
+            <span class="category-card-name">HTML5</span>
+            <span class="category-card-count">4,310 items</span>
+          </button>
+
+          <button type="button" class="category-card" data-cat="Plugins">
+            <span class="category-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            </span>
+            <span class="category-card-name">Plugins &amp; AI</span>
+            <span class="category-card-count">3,890 items</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Weekly Bestsellers Row (4-col Showcase)
+         ================================================================== -->
+    <section class="section section-surface" id="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Weekly bestsellers &amp; featured picks</h2>
+            <p class="section-subtitle">Handpicked top-performing scripts, plugins, and apps loved by developers this week</p>
+          </div>
+          <a href="#catalog-section" class="section-link" id="bestsellers-more-link">
+            Browse full catalog
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="products-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Full Interactive Marketplace Catalog (Left Sidebar + Grid/List)
+         ================================================================== -->
+    <section class="section" id="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Explore marketplace catalog</h2>
+            <p class="section-subtitle">Filter by category, price, rating, or technology stack — switch between Grid and classic List view</p>
+          </div>
+        </div>
+
+        <!-- Mobile Filter Backdrop (kept outside grid layout) -->
+        <div class="filter-backdrop" id="filter-backdrop"></div>
+
+        <div class="catalog-layout">
+          <!-- Left Filter Sidebar -->
+          <aside class="filter-sidebar" id="filter-sidebar" aria-label="Catalog filters">
+            <div class="filter-sidebar-header">
+              <span class="filter-sidebar-title">Filters</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="filter-clear-btn" id="clear-filters-btn">Clear all</button>
+                <button type="button" class="filter-close-mobile" id="filter-close-mobile" aria-label="Close filters">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category Tree -->
+            <div class="filter-group">
+              <div class="filter-group-title">Category</div>
+              <div class="filter-cat-list" id="sidebar-categories"></div>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Price</div>
+              <div class="filter-radio-list">
+                <label class="filter-option"><input type="radio" name="price-preset" value="all" checked> All prices</label>
+                <label class="filter-option"><input type="radio" name="price-preset" value="0-29"> Under $30</label>
+                <label class="filter-option"><input type="radio" name="price-preset" value="30-49"> $30 – $49</label>
+                <label class="filter-option"><input type="radio" name="price-preset" value="50-100"> $50 – $100</label>
+              </div>
+              <div class="price-inputs">
+                <input type="number" id="min-price-input" class="price-input" placeholder="Min" min="0" aria-label="Minimum price">
+                <span style="color:var(--text-light);">–</span>
+                <input type="number" id="max-price-input" class="price-input" placeholder="Max" min="0" aria-label="Maximum price">
+              </div>
+            </div>
+
+            <!-- Rating Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Rating</div>
+              <div class="filter-radio-list">
+                <label class="filter-option"><input type="radio" name="rating-filter" value="0" checked> Any rating</label>
+                <label class="filter-option"><input type="radio" name="rating-filter" value="4.8"> 4.8 stars &amp; up</label>
+                <label class="filter-option"><input type="radio" name="rating-filter" value="4.5"> 4.5 stars &amp; up</label>
+                <label class="filter-option"><input type="radio" name="rating-filter" value="4.0"> 4.0 stars &amp; up</label>
+              </div>
+            </div>
+
+            <!-- Technology Tags -->
+            <div class="filter-group">
+              <div class="filter-group-title">Tech Stack</div>
+              <div class="filter-tags-wrap" id="sidebar-tags"></div>
+            </div>
+          </aside>
+
+          <!-- Results Area -->
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <div class="toolbar-left">
+                <button type="button" class="btn btn-secondary btn-sm mobile-filter-toggle" id="mobile-filter-open">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+                  Filters
+                </button>
+                <span class="results-count" id="results-count">Showing <strong>12</strong> of 12 items</span>
+              </div>
+
+              <div class="toolbar-right">
+                <label for="sort-select" class="sr-only">Sort items</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="bestsellers">Sort: Best Sellers</option>
+                  <option value="rating">Sort: Best Rated</option>
+                  <option value="newest">Sort: Newest Items</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+
+                <div class="view-toggle" role="group" aria-label="Layout view">
+                  <button type="button" class="view-btn is-active" id="view-grid-btn" aria-label="Grid view" title="Grid view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </button>
+                  <button type="button" class="view-btn" id="view-list-btn" aria-label="List view" title="List view">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-filters-bar" id="active-filters-bar"></div>
+
+            <div class="products-grid catalog-grid" id="catalog-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Featured Elite Author Spotlight
+         ================================================================== -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured elite author</h2>
+            <p class="section-subtitle">Celebrating top engineering studios delivering reliable code and five-star support</p>
+          </div>
+        </div>
+
+        <div class="author-spotlight-card">
+          <div>
+            <div class="author-profile">
+              <div class="author-avatar-lg">CS</div>
+              <div>
+                <span class="elite-badge">★ Elite Author Studio</span>
+                <h3 style="font-size:21px;margin-bottom:4px;">CodestarLab</h3>
+                <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">Building enterprise SaaS CRM platforms, POS engines, and developer tooling trusted by teams across 90+ countries since 2021.</p>
+              </div>
+            </div>
+
+            <div class="author-stats-row">
+              <div>
+                <div class="author-stat-val tabular-nums">14,820</div>
+                <div class="author-stat-label">Total Sales</div>
+              </div>
+              <div>
+                <div class="author-stat-val tabular-nums">4.92</div>
+                <div class="author-stat-label">Avg. Rating</div>
+              </div>
+              <div>
+                <div class="author-stat-val tabular-nums">18</div>
+                <div class="author-stat-label">Published Items</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="view-author-items-btn">View CodestarLab Portfolio</button>
+          </div>
+
+          <div class="author-mini-grid">
+            <button type="button" class="author-mini-card" data-open-item="1">
+              <div class="author-mini-thumb">
+                <img src="assets/nexacrm.jpg" alt="NexaCRM preview">
+              </div>
+              <div class="author-mini-info">
+                <span class="author-mini-title">NexaCRM SaaS</span>
+                <span class="author-mini-price tabular-nums" data-price-usd="59">$59</span>
+              </div>
+            </button>
+            <button type="button" class="author-mini-card" data-open-item="6">
+              <div class="author-mini-thumb">
+                <img src="assets/dinesync.jpg" alt="DineSync POS preview">
+              </div>
+              <div class="author-mini-info">
+                <span class="author-mini-title">DineSync POS</span>
+                <span class="author-mini-price tabular-nums" data-price-usd="45">$45</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Become an Author / Sell Your Code Banner
+         ================================================================== -->
+    <section class="seller-cta-section" id="seller-cta">
+      <div class="container seller-cta-inner">
+        <div class="seller-cta-copy">
+          <h2>Turn your code into recurring income on Cavon</h2>
+          <p>Reach hundreds of thousands of buyers, agencies, and startups every month. Publish PHP scripts, WordPress plugins, mobile apps, or JS libraries and keep up to 80% of every sale.</p>
+          <div class="seller-perks">
+            <span>✓ Fast 24–48h item review</span>
+            <span>✓ Global payouts &amp; tax handling</span>
+            <span>✓ Built-in license key protection</span>
+          </div>
+        </div>
+        <div class="seller-cta-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="open-seller-cta-btn">Start Selling Today</button>
+          <button type="button" class="btn btn-ghost-dark btn-lg" id="open-auth-seller-btn" style="border:1px solid rgba(255,255,255,0.2);">Author Sign In</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Dark Marketplace Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M17.6 4.2C11.9 4.5 6.4 8.7 5.2 14.5c-.6 2.8.8 5.2 3.3 5.7 5.6 1.2 11.4-2.8 12.1-9.3.2-2.2-.2-4.6-1-6.2-.4-.6-1.2-.6-2-.5Z" fill="#ffffff"/>
+                <path d="M7.8 17.5c1.8-3.6 5.2-6.7 9.4-8.4" stroke="#6f9e32" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-name">cavon</span>
+              <span class="brand-sub">marketplace</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">Independent digital marketplace for verified source code, SaaS boilerplates, plugins, and mobile app kits.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Cavon Market</h3>
+          <ul class="footer-links">
+            <li><a href="#categories-section">All Categories</a></li>
+            <li><a href="#featured-section">Weekly Bestsellers</a></li>
+            <li><a href="#catalog-section">Browse PHP Scripts</a></li>
+            <li><a href="#catalog-section">WordPress Plugins</a></li>
+            <li><a href="#catalog-section">Flutter App Kits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Help &amp; Licensing</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-toast="Help Center is available 24/7 for licensed buyers.">Help Center</button></li>
+            <li><button type="button" data-toast="Regular License covers 1 end product. Extended License allows resale.">License Terms</button></li>
+            <li><button type="button" data-toast="6 months of author support is included with every item.">Support Policy</button></li>
+            <li><button type="button" data-toast="Refunds are processed within 5 business days per buyer protection.">Refund Guidelines</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Community</h3>
+          <ul class="footer-links">
+            <li><button type="button" id="footer-seller-link">Become an Author</button></li>
+            <li><button type="button" data-toast="Author affiliate program pays 30% on first purchase.">Affiliate Program</button></li>
+            <li><button type="button" data-toast="Developer documentation portal coming soon.">Developer Docs</button></li>
+            <li><button type="button" data-toast="Follow @cavonmarket for weekly freebies.">Free File of the Month</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Marketplace Stats</h3>
+          <div class="footer-stats-list">
+            <div>
+              <div class="footer-stat-num tabular-nums">4,281,904</div>
+              <div class="footer-stat-lbl">Total items sold</div>
+            </div>
+            <div>
+              <div class="footer-stat-num tabular-nums">$84,120,400</div>
+              <div class="footer-stat-lbl">Community earnings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Cavon Marketplace. Prices shown exclude applicable taxes. All product artwork and brands are original demo listings.</div>
+        <div class="footer-socials">
+          <a href="#top" class="social-link" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="#top" class="social-link" aria-label="Twitter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#top" class="social-link" aria-label="YouTube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Mobile Navigation Drawer
+       ==================================================================== -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <span class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.6 4.2C11.9 4.5 6.4 8.7 5.2 14.5c-.6 2.8.8 5.2 3.3 5.7 5.6 1.2 11.4-2.8 12.1-9.3.2-2.2-.2-4.6-1-6.2-.4-.6-1.2-.6-2-.5Z" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name" style="font-size:18px;">cavon</span>
+        </span>
+        <button type="button" class="close-btn" style="color:#fff;" id="mobile-menu-close" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav-body">
+        <div>
+          <div class="mobile-nav-group-title">Browse Categories</div>
+          <div id="mobile-cat-links"></div>
+        </div>
+        <div>
+          <div class="mobile-nav-group-title">Account</div>
+          <button type="button" class="mobile-nav-link" id="mobile-auth-trigger">Sign In / Register</button>
+          <button type="button" class="mobile-nav-link" id="mobile-wishlist-trigger">Saved Wishlist</button>
+          <button type="button" class="mobile-nav-link" id="mobile-cart-trigger">Shopping Cart</button>
+          <button type="button" class="mobile-nav-link" id="mobile-seller-trigger">Start Selling</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Shopping Cart Slide-Over Drawer
+       ==================================================================== -->
+  <div class="slide-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping cart">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Shopping Cart (<span id="cart-drawer-count">0</span>)</h2>
+        <button type="button" class="close-btn" data-close-drawer="cart-drawer" aria-label="Close cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="cart-drawer-body"></div>
+      <div class="drawer-footer" id="cart-drawer-footer">
+        <form class="promo-row" id="promo-form">
+          <input type="text" class="promo-input" id="promo-input" placeholder="Promo code (try CAVON20)">
+          <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+        </form>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span class="tabular-nums" id="cart-subtotal">$0</span>
+        </div>
+        <div class="summary-line is-discount" id="cart-discount-row" style="display:none;">
+          <span>Promo discount (CAVON20)</span>
+          <span class="tabular-nums" id="cart-discount">-$0</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="tabular-nums" id="cart-total">$0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="checkout-btn">Secure Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Wishlist Slide-Over Drawer
+       ==================================================================== -->
+  <div class="slide-drawer" id="wishlist-drawer" aria-hidden="true" role="dialog" aria-label="Saved wishlist">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Saved Wishlist (<span id="wishlist-drawer-count">0</span>)</h2>
+        <button type="button" class="close-btn" data-close-drawer="wishlist-drawer" aria-label="Close wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="wishlist-drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Item Detail Modal (CodeCanyon Product Page + Purchase Rail)
+       ==================================================================== -->
+  <div class="modal" id="item-modal" aria-hidden="true" role="dialog" aria-label="Item details">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <div class="detail-breadcrumb" id="detail-breadcrumb">Home &gt; PHP Scripts</div>
+          <h2 id="detail-title" style="font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Item Title</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="item-modal" aria-label="Close item details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll-body" id="item-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Live Preview Frame Modal (Desktop / Tablet / Mobile Switcher)
+       ==================================================================== -->
+  <div class="modal preview-modal" id="preview-modal" aria-hidden="true" role="dialog" aria-label="Live item preview">
+    <div class="modal-dialog preview-dialog">
+      <div class="preview-topbar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <span class="brand-mark" style="width:28px;height:28px;" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.6 4.2C11.9 4.5 6.4 8.7 5.2 14.5c-.6 2.8.8 5.2 3.3 5.7 5.6 1.2 11.4-2.8 12.1-9.3.2-2.2-.2-4.6-1-6.2-.4-.6-1.2-.6-2-.5Z" fill="#fff"/></svg>
+          </span>
+          <strong id="preview-item-name" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Preview</strong>
+        </div>
+
+        <div class="preview-device-toggle" role="group" aria-label="Viewport size">
+          <button type="button" class="device-btn is-active" data-device="desktop">Desktop</button>
+          <button type="button" class="device-btn" data-device="tablet">Tablet</button>
+          <button type="button" class="device-btn" data-device="mobile">Mobile</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="preview-buy-btn">Buy now</button>
+          <button type="button" class="btn btn-ghost-dark btn-sm" data-close-modal="preview-modal">Remove Frame ✕</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="preview-viewport" id="preview-viewport">
+          <div class="preview-browser-bar">
+            <span>● ● ●</span>
+            <div class="preview-url" id="preview-url">https://demo.cavonmarket.com/</div>
+          </div>
+          <div id="preview-canvas"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Auth Modal (Sign In / Create Account)
+       ==================================================================== -->
+  <div class="modal" id="auth-modal" aria-hidden="true" role="dialog" aria-label="Account sign in">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Cavon Account</h2>
+        <button type="button" class="close-btn" data-close-modal="auth-modal" aria-label="Close sign in">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="signin">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+        <form id="auth-form">
+          <div class="form-field" id="auth-name-field" style="display:none;">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" class="form-control" placeholder="Alex Morgan">
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" class="form-control" placeholder="you@studio.com" required>
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="auth-submit-btn">Sign In</button>
+        </form>
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:14px;">Client-side demo session — no credentials are sent to an external server.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Become an Author Modal
+       ==================================================================== -->
+  <div class="modal" id="seller-modal" aria-hidden="true" role="dialog" aria-label="Become a Cavon author">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Apply as a Cavon Author</h2>
+        <button type="button" class="close-btn" data-close-modal="seller-modal" aria-label="Close author modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll-body">
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Share your portfolio or product details to unlock seller publishing and earn up to 80% royalties.</p>
+        <form id="seller-form">
+          <div class="form-field">
+            <label for="seller-studio">Studio / Author Name</label>
+            <input type="text" id="seller-studio" class="form-control" placeholder="PixelForge Labs" required>
+          </div>
+          <div class="form-field">
+            <label for="seller-email">Contact Email</label>
+            <input type="email" id="seller-email" class="form-control" placeholder="founders@pixelforge.dev" required>
+          </div>
+          <div class="form-field">
+            <label for="seller-category">Primary Category</label>
+            <select id="seller-category" class="form-control">
+              <option>PHP Scripts &amp; Laravel</option>
+              <option>WordPress Plugins</option>
+              <option>Mobile App Kits (Flutter / React Native)</option>
+              <option>JavaScript &amp; React Components</option>
+              <option>HTML5 &amp; CSS UI Kits</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="seller-notes">Tell us about your first item</label>
+            <textarea id="seller-notes" class="form-control" placeholder="Short description, tech stack, and demo link..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Submit Author Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Order Confirmation Receipt Modal
+       ==================================================================== -->
+  <div class="modal" id="receipt-modal" aria-hidden="true" role="dialog" aria-label="Order confirmation">
+    <div class="drawer-backdrop" data-close-overlay></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 style="font-size:17px;">Order Confirmed</h2>
+        <button type="button" class="close-btn" data-close-modal="receipt-modal" aria-label="Close receipt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll-body" id="receipt-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
